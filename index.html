@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية السنة الجديدة ٢٠٢٧ — همس</title>
+  <style>
+    /* Design tokens & palette */
+    :root {
+      --bg-top: #7c1024;
+      --bg-mid: #4a0715;
+      --bg-bottom: #1d0209;
+      --card-top: #a81833;
+      --card-mid: #690b1f;
+      --card-bottom: #33040e;
+      --gold-border: rgba(240, 198, 174, 0.58);
+      --gold-soft: rgba(255, 229, 212, 0.88);
+      --text-main: #fff8f5;
+      --text-muted: #f5d3c6;
+      --shadow-deep: 0 24px 60px rgba(0, 0, 0, 0.52);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 50% 14%, rgba(214, 48, 76, 0.42) 0%, rgba(124, 16, 36, 0.16) 44%, transparent 72%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    /* Subtle grain & vignette overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at center, transparent 48%, rgba(8, 0, 3, 0.58) 100%);
+    }
+
+    /* Floating hearts & sparkles layer */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -36px;
+      color: rgba(255, 222, 208, 0.72);
+      user-select: none;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 196, 180, 0.35));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--p-opacity, 0.55);
+      }
+      85% {
+        opacity: var(--p-opacity, 0.45);
+      }
+      100% {
+        transform: translate3d(var(--drift, 18px), -112vh, 0) scale(1.12) rotate(var(--spin, 18deg));
+        opacity: 0;
+      }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 36px 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Lock screen matching reference layout */
+    .lock-screen {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .year-display {
+      font-size: clamp(44px, 9vw, 72px);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      line-height: 1.05;
+      color: #fffaf7;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      margin: 0;
+    }
+
+    .kicker-ar {
+      font-size: clamp(14px, 2.5vw, 18px);
+      font-weight: 600;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    .countdown-script {
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+      font-size: clamp(38px, 7.5vw, 60px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: #fff7f3;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+      margin: -4px 0 6px;
+    }
+
+    .countdown-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .time-box {
+      background: linear-gradient(180deg, rgba(110, 14, 32, 0.72) 0%, rgba(44, 4, 13, 0.88) 100%);
+      border: 1.25px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 18px 10px 14px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 242, 235, 0.18);
+    }
+
+    .time-value {
+      font-size: clamp(28px, 5.2vw, 44px);
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .time-label {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .lock-notice {
+      margin: 14px 0 8px;
+      font-size: clamp(15px, 2.8vw, 19px);
+      font-weight: 600;
+      line-height: 1.7;
+      color: #fff5f0;
+      max-width: 560px;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 470px;
+      border-radius: 22px;
+      padding: 28px 24px 26px;
+      background: linear-gradient(160deg, var(--card-top) 0%, var(--card-mid) 56%, var(--card-bottom) 100%);
+      border: 1.5px solid var(--gold-border);
+      box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255, 243, 236, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 28px 66px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 243, 236, 0.32);
+    }
+
+    .envelope-card:active {
+      transform: scale(0.985);
+    }
+
+    .envelope-title {
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+      font-size: clamp(32px, 6vw, 44px);
+      color: #fff8f5;
+      line-height: 1.1;
+    }
+
+    .envelope-svg {
+      width: 112px;
+      height: 74px;
+    }
+
+    .envelope-lock-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lock-feedback {
+      min-height: 24px;
+      font-size: 14px;
+      color: #ffd7c9;
+      margin-top: 4px;
+    }
+
+    /* Subtle temporary preview controls */
+    .preview-corner-btn {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 10;
+      border: 1px solid rgba(240, 198, 174, 0.42);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 243, 236, 0.85);
+      background: rgba(34, 3, 10, 0.72);
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease, color 0.18s ease;
+    }
+
+    .preview-corner-btn:hover {
+      background: rgba(124, 16, 36, 0.92);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .gift-header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .back-to-lock-btn {
+      margin-bottom: 12px;
+      border: 1px solid rgba(240, 198, 174, 0.48);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      background: rgba(28, 2, 8, 0.72);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .back-to-lock-btn:hover {
+      background: rgba(157, 23, 48, 0.85);
+      color: #ffffff;
+    }
+
+    /* Unlocked gift view */
+    .gift-view {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .gift-view.is-unlocked {
+      display: flex;
+    }
+
+    .gift-panel {
+      background: linear-gradient(160deg, rgba(128, 18, 39, 0.88) 0%, rgba(64, 7, 19, 0.94) 60%, rgba(30, 3, 10, 0.97) 100%);
+      border: 1.25px solid var(--gold-border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255, 243, 236, 0.18);
+    }
+
+    .gift-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .gift-heading {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 40px);
+      color: #fffaf7;
+    }
+
+    .gift-sub {
+      margin: 6px 0 0;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .letter-body p {
+      margin: 0 0 14px;
+      font-size: clamp(16px, 2.5vw, 19px);
+      line-height: 1.95;
+      color: #fff5f1;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    /* Embedded romantic audio player inside gift section */
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      flex: 0 0 auto;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 236, 224, 0.85);
+      background: linear-gradient(180deg, #c22342 0%, #540717 100%);
+      color: #ffffff;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      transition: transform 0.16s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .play-btn:active {
+      transform: scale(0.95);
+    }
+
+    .player-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .player-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .player-title {
+      margin-top: 2px;
+      font-size: clamp(18px, 3.2vw, 24px);
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seek-wrap {
+      margin-top: 16px;
+    }
+
+    .seek-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(255, 234, 222, 0.25);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #fff7f3;
+      border: 2px solid #9f1730;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .seek-bar::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #fff7f3;
+      border: 2px solid #9f1730;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .time-row {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visualizer {
+      margin-top: 14px;
+      height: 38px;
+      padding: 6px 8px 2px;
+      border-radius: 12px;
+      background: rgba(22, 2, 7, 0.48);
+      border: 1px solid rgba(240, 198, 174, 0.22);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3px;
+    }
+
+    .eq-bar {
+      flex: 1 1 0;
+      min-width: 3px;
+      height: 24%;
+      border-radius: 999px 999px 2px 2px;
+      background: linear-gradient(180deg, #ffe7dc 0%, #e57289 58%, #8e152d 100%);
+      opacity: 0.55;
+      transform-origin: bottom;
+    }
+
+    .gift-panel.is-playing .eq-bar {
+      opacity: 0.96;
+      animation: eqWave var(--dur, 0.85s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes eqWave {
+      0% { height: 18%; }
+      50% { height: var(--peak, 86%); }
+      100% { height: 34%; }
+    }
+
+    .player-status {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 13px;
+      color: #ffd6c6;
+      text-align: center;
+    }
+
+    /* 6-photo Polaroid carousel */
+    .polaroid-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      max-width: 410px;
+      background: #fbf5ef;
+      color: #2c1419;
+      border-radius: 10px;
+      padding: 14px 14px 20px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+      transform: rotate(-1.2deg);
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg);
+    }
+
+    .polaroid-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #3a0914;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      color: #ffe9e1;
+      font-size: 14px;
+    }
+
+    .polaroid-media.is-missing img {
+      display: none;
+    }
+
+    .polaroid-media.is-missing .polaroid-fallback {
+      display: flex;
+    }
+
+    .polaroid-caption {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #4f1220;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff8f5;
+      background: linear-gradient(180deg, #9d1730 0%, #4b0615 100%);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 224, 212, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dot-btn.is-active {
+      width: 24px;
+      background: #fff6f2;
+    }
+
+    @media (max-width: 600px) {
+      .countdown-grid {
+        gap: 8px;
+      }
+      .time-box {
+        padding: 14px 6px 12px;
+        border-radius: 13px;
+      }
+      .gift-panel {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts & sparkles -->
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Subtle temporary preview trigger (remove before final public lock) -->
+  <button id="previewBtn" type="button" class="preview-corner-btn" aria-label="معاينة الرسالة">
+    معاينة الرسالة
+  </button>
+
+  <div class="shell">
+    <!-- Strict 2027 countdown lock screen -->
+    <main id="lockScreen" class="lock-screen" aria-label="عدّاد السنة الجديدة ٢٠٢٧">
+      <h1 class="year-display" dir="ltr">2027</h1>
+      <p class="kicker-ar">NEW YEAR · عدّاد السنة الجديدة</p>
+      <div class="countdown-script" dir="ltr">Countdown</div>
+
+      <section class="countdown-grid" dir="ltr" aria-label="الوقت المتبقي حتى بداية ٢٠٢٧">
+        <div class="time-box">
+          <div id="daysVal" class="time-value">000</div>
+          <div class="time-label">DAYS</div>
+        </div>
+        <div class="time-box">
+          <div id="hoursVal" class="time-value">00</div>
+          <div class="time-label">HOURS</div>
+        </div>
+        <div class="time-box">
+          <div id="minutesVal" class="time-value">00</div>
+          <div class="time-label">MINUTES</div>
+        </div>
+        <div class="time-box">
+          <div id="secondsVal" class="time-value">00</div>
+          <div class="time-label">SECONDS</div>
+        </div>
+      </section>
+
+      <p class="lock-notice">
+        الهدية مش هتتفتح إلا لما السنة الجديدة تبدأ – ارجعي ليلة ٣١ ديسمبر الساعة ١٢ ♥
+      </p>
+
+      <div id="envelopeCard" class="envelope-card" role="button" tabindex="0" aria-label="ظرف مقفول حتى بداية ٢٠٢٧">
+        <div class="envelope-title" dir="ltr">For Hams</div>
+        <svg class="envelope-svg" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+          <rect x="6" y="10" width="108" height="64" rx="10" fill="#7c1024" stroke="#f0c6ae" stroke-width="2.2" />
+          <path d="M9 14L60 48L111 14" stroke="#f0c6ae" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M9 71L45 43M111 71L75 43" stroke="#f0c6ae" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+          <circle cx="60" cy="46" r="14" fill="#460613" stroke="#f0c6ae" stroke-width="2" />
+          <rect x="55" y="44" width="10" height="8" rx="2" fill="#f0c6ae" />
+          <path d="M57 44V41.5A3 3 0 0 1 63 41.5V44" stroke="#f0c6ae" stroke-width="1.8" />
+        </svg>
+        <div class="envelope-lock-text">🔒 مقفولة حتى بداية ٢٠٢٧</div>
+      </div>
+
+      <div id="lockFeedback" class="lock-feedback" role="status" aria-live="polite"></div>
+    </main>
+
+    <!-- Unlocked New Year 2027 gift view -->
+    <section id="giftView" class="gift-view" aria-label="هدية السنة الجديدة ٢٠٢٧ لهمس">
+      <article class="gift-panel">
+        <header class="gift-header">
+          <button id="backToLockBtn" type="button" class="back-to-lock-btn">رجوع للقفل</button>
+          <h2 class="gift-heading">كل سنة وأنتِ أجمل ما في حياتي يا همس ♥</h2>
+          <p class="gift-sub">أول لحظة في ٢٠٢٧ مخصّصة ليكِ وحدك</p>
+        </header>
+        <div class="letter-body">
+          <p>يا همس،</p>
+          <p>
+            مع أول ثانية في ٢٠٢٧، حبيت أقولك إن وجودك في حياتي مش مجرد صدفة حلوة، ده الطمأنينة اللي كنت بستناها، والضحكة اللي بتهوّن أي تعب، والبيت اللي برجعله مهما الدنيا بعدتنا.
+          </p>
+          <p>
+            في كل صورة وكل ذكرى جمعناها، كنت بشوفك أجمل وأقرب لقلبي. بتمنى السنة الجديدة تكون مليانة صحة وفرح وأيام هادية تليق بقلبك الطيب، وفضلنا دايمًا سند لبعض.
+          </p>
+          <p>بحبك أكتر من الكلام… سنة جديدة سعيدة عليكِ.</p>
+        </div>
+      </article>
+
+      <!-- Embedded audio player card inside gift section -->
+      <article id="musicCard" class="gift-panel" aria-label="مشغل أغنية الهدية">
+        <audio id="giftAudio" src="./song.mp3" preload="metadata"></audio>
+        <div class="player-top">
+          <button id="playToggle" type="button" class="play-btn" aria-pressed="false" aria-label="تشغيل أو إيقاف الأغنية">
+            <span id="playIcon">▶</span>
+          </button>
+          <div class="player-meta">
+            <div class="player-label">OUR SONG · أغنية الهدية</div>
+            <div class="player-title">ما تغيبش ثواني — وائل جسار</div>
+          </div>
+        </div>
+
+        <div class="seek-wrap">
+          <input id="seekBar" type="range" class="seek-bar" min="0" max="100" value="0" step="0.1" aria-label="التحكم في وقت الأغنية" />
+          <div class="time-row" dir="ltr">
+            <span id="currentTimeText">0:00</span>
+            <span id="durationTimeText">0:00</span>
+          </div>
+        </div>
+
+        <div id="visualizer" class="visualizer" aria-hidden="true"></div>
+        <div id="playerStatus" class="player-status" role="status" aria-live="polite"></div>
+      </article>
+
+      <!-- 6-photo Polaroid carousel -->
+      <article class="gift-panel" aria-label="ذكرياتنا في ٢٠٢٧">
+        <div class="polaroid-stage">
+          <div class="polaroid-frame">
+            <div id="polaroidMedia" class="polaroid-media">
+              <img id="polaroidImg" src="./photos/1.jpg" alt="ذكرى ١ مع همس" />
+              <div id="polaroidFallback" class="polaroid-fallback">
+                <span>♥</span>
+                <span id="fallbackText">الصورة غير متاحة حاليًا</span>
+              </div>
+            </div>
+            <div id="polaroidCaption" class="polaroid-caption">أجمل ضحكة منوّرة أيامي</div>
+          </div>
+
+          <div class="carousel-controls">
+            <button id="prevPhotoBtn" type="button" class="nav-btn">السابقة</button>
+            <div id="carouselDots" class="dots" role="tablist" aria-label="اختيار صورة"></div>
+            <button id="nextPhotoBtn" type="button" class="nav-btn">التالية</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Strict Egypt midnight target for 2027
+      var TARGET_MS = Date.parse('2027-01-01T00:00:00+02:00');
+
+      var PHOTOS = [
+        { src: './photos/1.jpg', caption: 'أجمل ضحكة منوّرة أيامي ♥', alt: 'صورة همس ١' },
+        { src: './photos/2.jpg', caption: 'شمس البحر وهدوء قلبك', alt: 'صورة همس ٢' },
+        { src: './photos/3.jpg', caption: 'سهرة النيل اللي ما تتنسيش', alt: 'صورة همس ٣' },
+        { src: './photos/4.jpg', caption: 'وردة ليلتنا وأحلى ذكرى', alt: 'صورة همس ٤' },
+        { src: './photos/5.jpg', caption: 'نظرة عينك اللي بتطمني', alt: 'صورة همس ٥' },
+        { src: './photos/6.jpg', caption: 'إيدنا في إيد بعض في كل طريق', alt: 'صورة همس ٦' }
+      ];
+
+      var lockScreen = document.getElementById('lockScreen');
+      var giftView = document.getElementById('giftView');
+      var daysVal = document.getElementById('daysVal');
+      var hoursVal = document.getElementById('hoursVal');
+      var minutesVal = document.getElementById('minutesVal');
+      var secondsVal = document.getElementById('secondsVal');
+      var envelopeCard = document.getElementById('envelopeCard');
+      var lockFeedback = document.getElementById('lockFeedback');
+      var previewBtn = document.getElementById('previewBtn');
+      var backToLockBtn = document.getElementById('backToLockBtn');
+
+      var giftAudio = document.getElementById('giftAudio');
+      var musicCard = document.getElementById('musicCard');
+      var playToggle = document.getElementById('playToggle');
+      var playIcon = document.getElementById('playIcon');
+      var seekBar = document.getElementById('seekBar');
+      var currentTimeText = document.getElementById('currentTimeText');
+      var durationTimeText = document.getElementById('durationTimeText');
+      var visualizer = document.getElementById('visualizer');
+      var playerStatus = document.getElementById('playerStatus');
+
+      var polaroidMedia = document.getElementById('polaroidMedia');
+      var polaroidImg = document.getElementById('polaroidImg');
+      var fallbackText = document.getElementById('fallbackText');
+      var polaroidCaption = document.getElementById('polaroidCaption');
+      var prevPhotoBtn = document.getElementById('prevPhotoBtn');
+      var nextPhotoBtn = document.getElementById('nextPhotoBtn');
+      var carouselDots = document.getElementById('carouselDots');
+
+      var unlocked = false;
+      var previewMode = false;
+      var seeking = false;
+      var currentPhoto = 0;
+      var feedbackTimer = null;
+
+      function pad2(num) {
+        return num < 10 ? '0' + num : String(num);
+      }
+
+      function formatClock(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        var total = Math.floor(sec);
+        var mins = Math.floor(total / 60);
+        var secs = total % 60;
+        return mins + ':' + pad2(secs);
+      }
+
+      function showLockMessage(text) {
+        lockFeedback.textContent = text;
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(function () {
+          lockFeedback.textContent = '';
+        }, 3200);
+      }
+
+      function unlockGift() {
+        if (unlocked) return;
+        unlocked = true;
+        lockScreen.style.display = 'none';
+        previewBtn.style.display = 'none';
+        giftView.classList.add('is-unlocked');
+      }
+
+      function enterPreview() {
+        previewMode = true;
+        lockScreen.style.display = 'none';
+        previewBtn.style.display = 'none';
+        giftView.classList.add('is-unlocked');
+      }
+
+      function returnToLock() {
+        previewMode = false;
+        if (giftAudio && !giftAudio.paused) {
+          giftAudio.pause();
+          setPlayingState(false);
+        }
+        giftView.classList.remove('is-unlocked');
+        if (Date.now() < TARGET_MS) {
+          unlocked = false;
+          lockScreen.style.display = 'flex';
+          previewBtn.style.display = 'inline-flex';
+        } else {
+          unlockGift();
+        }
+      }
+
+      function updateCountdown() {
+        var diff = TARGET_MS - Date.now();
+        if (diff <= 0) {
+          daysVal.textContent = '000';
+          hoursVal.textContent = '00';
+          minutesVal.textContent = '00';
+          secondsVal.textContent = '00';
+          unlockGift();
+          return;
+        }
+
+        var totalSeconds = Math.floor(diff / 1000);
+        var days = Math.floor(totalSeconds / 86400);
+        var hours = Math.floor((totalSeconds % 86400) / 3600);
+        var minutes = Math.floor((totalSeconds % 3600) / 60);
+        var seconds = totalSeconds % 60;
+
+        daysVal.textContent = days < 100 ? ('00' + days).slice(-3) : String(days);
+        hoursVal.textContent = pad2(hours);
+        minutesVal.textContent = pad2(minutes);
+        secondsVal.textContent = pad2(seconds);
+      }
+
+      envelopeCard.addEventListener('click', function () {
+        if (Date.now() >= TARGET_MS) {
+          unlockGift();
+        } else {
+          showLockMessage('لسه بدري يا همس ♥ الهدية هتتفتح تلقائيًا مع بداية ٢٠٢٧');
+        }
+      });
+
+      envelopeCard.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          envelopeCard.click();
+        }
+      });
+
+      previewBtn.addEventListener('click', function () {
+        enterPreview();
+      });
+
+      backToLockBtn.addEventListener('click', function () {
+        returnToLock();
+      });
+
+      // Audio player controls & fallback
+      function setPlayingState(isPlaying) {
+        playToggle.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+        playIcon.textContent = isPlaying ? '❚❚' : '▶';
+        musicCard.classList.toggle('is-playing', isPlaying);
+      }
+
+      playToggle.addEventListener('click', function () {
+        if (!giftAudio) return;
+        if (giftAudio.paused) {
+          playerStatus.textContent = '';
+          var playPromise = giftAudio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(function () {
+              setPlayingState(true);
+            }).catch(function () {
+              setPlayingState(false);
+              playerStatus.textContent = 'تعذر تشغيل ./song.mp3 — تأكد من وجود الملف بجانب index.html';
+            });
+          } else {
+            setPlayingState(true);
+          }
+        } else {
+          giftAudio.pause();
+          setPlayingState(false);
+        }
+      });
+
+      giftAudio.addEventListener('loadedmetadata', function () {
+        if (isFinite(giftAudio.duration) && giftAudio.duration > 0) {
+          seekBar.max = String(giftAudio.duration);
+          durationTimeText.textContent = formatClock(giftAudio.duration);
+        }
+      });
+
+      giftAudio.addEventListener('timeupdate', function () {
+        if (seeking) return;
+        currentTimeText.textContent = formatClock(giftAudio.currentTime);
+        if (isFinite(giftAudio.duration) && giftAudio.duration > 0) {
+          seekBar.max = String(giftAudio.duration);
+          seekBar.value = String(giftAudio.currentTime);
+        }
+      });
+
+      seekBar.addEventListener('pointerdown', function () {
+        seeking = true;
+      });
+
+      seekBar.addEventListener('input', function () {
+        currentTimeText.textContent = formatClock(parseFloat(seekBar.value) || 0);
+      });
+
+      seekBar.addEventListener('change', function () {
+        var target = parseFloat(seekBar.value) || 0;
+        if (isFinite(giftAudio.duration) && giftAudio.duration > 0) {
+          giftAudio.currentTime = Math.min(giftAudio.duration, Math.max(0, target));
+        }
+        seeking = false;
+      });
+
+      seekBar.addEventListener('pointerup', function () {
+        seeking = false;
+      });
+
+      giftAudio.addEventListener('play', function () {
+        setPlayingState(true);
+      });
+
+      giftAudio.addEventListener('pause', function () {
+        setPlayingState(false);
+      });
+
+      giftAudio.addEventListener('error', function () {
+        setPlayingState(false);
+        playerStatus.textContent = 'ملف ./song.mp3 غير متوفر حاليًا — تأكد من رفعه داخل فولدر HAMS 2027';
+      });
+
+      function buildVisualizer() {
+        var bars = 32;
+        for (var i = 0; i < bars; i++) {
+          var bar = document.createElement('span');
+          bar.className = 'eq-bar';
+          var peak = Math.min(96, Math.max(32, Math.round(52 + Math.sin(i * 0.5) * 28 + (i % 5) * 4)));
+          var dur = (0.62 + (i % 7) * 0.11).toFixed(2) + 's';
+          var delay = (-((i * 0.17) % 1.2)).toFixed(2) + 's';
+          bar.style.setProperty('--peak', peak + '%');
+          bar.style.setProperty('--dur', dur);
+          bar.style.setProperty('--delay', delay);
+          visualizer.appendChild(bar);
+        }
+      }
+
+      // Polaroid carousel
+      function renderDots() {
+        carouselDots.innerHTML = '';
+        for (var i = 0; i < PHOTOS.length; i++) {
+          (function (idx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'dot-btn' + (idx === currentPhoto ? ' is-active' : '');
+            btn.setAttribute('aria-label', 'عرض الصورة ' + (idx + 1));
+            btn.addEventListener('click', function () {
+              showPhoto(idx);
+            });
+            carouselDots.appendChild(btn);
+          })(i);
+        }
+      }
+
+      function showPhoto(index) {
+        currentPhoto = (index + PHOTOS.length) % PHOTOS.length;
+        var item = PHOTOS[currentPhoto];
+        polaroidMedia.classList.remove('is-missing');
+        polaroidImg.alt = item.alt;
+        polaroidImg.src = item.src;
+        polaroidCaption.textContent = item.caption;
+        fallbackText.textContent = 'تعذر تحميل ' + item.src;
+        renderDots();
+      }
+
+      polaroidImg.addEventListener('error', function () {
+        polaroidMedia.classList.add('is-missing');
+      });
+
+      prevPhotoBtn.addEventListener('click', function () {
+        showPhoto(currentPhoto - 1);
+      });
+
+      nextPhotoBtn.addEventListener('click', function () {
+        showPhoto(currentPhoto + 1);
+      });
+
+      // Subtle floating hearts & sparkles
+      function buildParticles() {
+        var glyphs = ['♥', '✦', '♡', '✧'];
+        var total = 18;
+        for (var i = 0; i < total; i++) {
+          var el = document.createElement('span');
+          el.className = 'particle';
+          el.textContent = glyphs[i % glyphs.length];
+          el.style.left = ((i * 5.7) % 98) + '%';
+          el.style.fontSize = (12 + (i % 4) * 5) + 'px';
+          el.style.setProperty('--p-opacity', (0.28 + (i % 3) * 0.14).toFixed(2));
+          el.style.setProperty('--drift', ((i % 2 === 0 ? 1 : -1) * (12 + (i % 4) * 8)) + 'px');
+          el.style.setProperty('--spin', ((i % 2 === 0 ? 1 : -1) * 22) + 'deg');
+          var dur = 11 + (i % 6) * 2.5;
+          el.style.animationDuration = dur + 's';
+          el.style.animationDelay = (-(i * 1.4) % dur) + 's';
+          ambientLayer.appendChild(el);
+        }
+      }
+
+      buildParticles();
+      buildVisualizer();
+      showPhoto(0);
+      updateCountdown();
+      if (previewMode && Date.now() < TARGET_MS) {
+        enterPreview();
+      }
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
